@@ -348,7 +348,7 @@ const ContactPage = () => {
         </div>
 
         {/* FAQ */}
-        <section className="faq-section">
+        <section className="faq-section" id="faq">
           <div className="faq-inner">
             <p className="eyebrow eyebrow--center">Protocol &amp; Inquiries</p>
             <div className="faq-list">

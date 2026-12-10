@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { resolveContentAssetUrl, useContent } from "../content-store";
+import { navigateWithTransition } from "../navigation";
 import "../styles/homepage.css";
 
 const slugify = (value) =>
@@ -68,14 +69,28 @@ const HomePage = () => {
   return (
     <div className="homepage-design">
       <nav aria-label="Primary navigation">
-        <Link className="nav-logo" to="/">VE. STUDIO</Link>
+        <Link className="nav-logo" to="/" onClick={(event) => navigateWithTransition(event, "/")}>
+          VE. STUDIO
+        </Link>
         <div className="nav-links">
-          <a href="#about">Catalogue / 01</a>
-          <a href="#projects">Gallery / 02</a>
-          <a href="#blog">Journals / 03</a>
-          <a href="#partners">Partners / 04</a>
-          <a href="#faq">FAQ / 05</a>
-          <a href="#contact">Inquiry / 06</a>
+          <Link to="/about" onClick={(event) => navigateWithTransition(event, "/about")}>
+            Catalogue / 01
+          </Link>
+          <Link to="/projects" onClick={(event) => navigateWithTransition(event, "/projects")}>
+            Gallery / 02
+          </Link>
+          <Link to="/blog" onClick={(event) => navigateWithTransition(event, "/blog")}>
+            Journals / 03
+          </Link>
+          <Link to="/partners" onClick={(event) => navigateWithTransition(event, "/partners")}>
+            Partners / 04
+          </Link>
+          <Link to="/contact#faq" onClick={(event) => navigateWithTransition(event, "/contact#faq")}>
+            FAQ / 05
+          </Link>
+          <Link to="/contact" onClick={(event) => navigateWithTransition(event, "/contact")}>
+            Inquiry / 06
+          </Link>
         </div>
       </nav>
 

@@ -55,6 +55,12 @@
   align-items: flex-start;
   padding: 2rem;
   z-index: 1000;
+  pointer-events: none;
+}
+
+.homepage-design nav a,
+.homepage-design nav button {
+  pointer-events: auto;
 }
 
 .homepage-design .nav-logo {
@@ -332,37 +338,35 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.25);
-  mix-blend-mode: luminosity;
+  filter: none;
+  mix-blend-mode: normal;
   transition: var(--transition);
 }
 
 .homepage-design .project-img-wrapper:hover img {
-  filter: none;
-  mix-blend-mode: normal;
   transform: scale(1.05);
 }
 
 .homepage-design .project-info {
   position: absolute;
-  bottom: -3rem;
-  left: -1rem;
-  width: 82%;
-  padding: 1.25rem;
+  bottom: -2.25rem;
+  left: -0.75rem;
+  width: min(72%, 360px);
+  padding: 0.85rem 1rem;
   background: var(--cadmium-red);
 }
 
 .homepage-design .project-info-2,
 .homepage-design .project-info-4 {
   left: auto;
-  right: -1rem;
+  right: -0.75rem;
 }
 
 .homepage-design .project-info-2 { background: var(--ochre); }
 .homepage-design .project-info-4 { background: var(--olive); }
 
 .homepage-design .project-title {
-  font-size: clamp(22px, 2.4vw, 36px);
+  font-size: clamp(18px, 1.8vw, 28px);
   font-weight: 900;
   letter-spacing: -0.05em;
   text-transform: uppercase;
@@ -371,7 +375,7 @@
 
 .homepage-design .project-tags {
   font-family: Newsreader, serif;
-  font-size: 1rem;
+  font-size: 0.82rem;
   font-style: italic;
 }
 
@@ -593,8 +597,8 @@
   .homepage-design .project-info-4 {
     right: auto;
     left: -8px;
-    width: calc(100% - 20px);
-    padding: 20px;
+    width: min(82%, 320px);
+    padding: 12px 14px;
   }
   .homepage-design .blog-item {
     align-items: flex-start;

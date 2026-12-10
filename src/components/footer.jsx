@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import "../styles/footer.css";
 import { useContent } from "../content-store";
+import { navigateWithTransition } from "../navigation";
 
 const Footer = ({
   brand = "VUSANI EARL",
@@ -26,7 +27,11 @@ const Footer = ({
           <div>
             <h5>Navigation</h5>
             <ul>
-              <li><Link to="/">Home</Link></li>
+              <li>
+                <Link to="/" onClick={(event) => navigateWithTransition(event, "/")}>
+                  Home
+                </Link>
+              </li>
               <li><Link to="/about">About me</Link></li>
               <li><Link to="/projects">Projects</Link></li>
               <li><Link to="/blog">Blog</Link></li>

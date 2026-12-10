@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "../styles/navbar.css";
 import { useContent } from "../content-store";
+import { navigateWithTransition } from "../navigation";
 
 const isInternalRoute = (href = "") => href.startsWith("/");
 
@@ -20,6 +21,10 @@ const Navbar = ({
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
   const closeMenu = () => setMenuOpen(false);
+  const handleInternalLink = (event, href) => {
+    closeMenu();
+    if (href === "/") navigateWithTransition(event, href);
+  };
 
   useEffect(() => {
     closeMenu();
@@ -46,7 +51,7 @@ const Navbar = ({
     <nav id="main-nav" className="shared-navbar">
       <div className="shared-navbar__inner">
         {isInternalRoute(brandHref) ? (
-          <Link className="shared-navbar__brand" to={brandHref} onClick={closeMenu}>
+          <Link className="shared-navbar__brand" to={brandHref} onClick={(event) => handleInternalLink(event, brandHref)}>
             {brand}
           </Link>
         ) : (
@@ -64,6 +69,7 @@ const Navbar = ({
                   key={`${link.label}-${link.href}`}
                   to={link.href}
                   className={activeLabel === link.label ? "is-active" : ""}
+                  onClick={(event) => handleInternalLink(event, link.href)}
                 >
                   {link.label}
                 </Link>
@@ -113,7 +119,7 @@ const Navbar = ({
                   key={`${link.label}-${link.href}`}
                   to={link.href}
                   className={activeLabel === link.label ? "is-active" : ""}
-                  onClick={closeMenu}
+                  onClick={(event) => handleInternalLink(event, link.href)}
                 >
                   {link.label}
                 </Link>

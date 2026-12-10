@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import BlogPage from "./pages/blog";
 import ContactPage from "./pages/contact";
@@ -18,10 +18,12 @@ import LoginPage from "./pages/login";
 
 const AnimatedRoutes = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const overlayRef = useRef(null);
   const pendingLocationRef = useRef(location);
   const displayedLocationRef = useRef(location);
   const runningRef = useRef(false);
+  const transitionRequestedRef = useRef(false);
   const mountedRef = useRef(true);
   const [displayedLocation, setDisplayedLocation] = useState(location);
 
@@ -82,8 +84,35 @@ const AnimatedRoutes = () => {
 
   useEffect(() => {
     pendingLocationRef.current = location;
-    runTransition();
+    if (transitionRequestedRef.current) {
+      transitionRequestedRef.current = false;
+      runTransition();
+    } else {
+      displayedLocationRef.current = location;
+      setDisplayedLocation(location);
+    }
   }, [location, runTransition]);
+
+  useEffect(() => {
+    const handleNavigation = (event) => {
+      const target = new URL(event.detail.to, window.location.origin);
+      if (
+        target.pathname === location.pathname &&
+        target.search === location.search &&
+        target.hash === location.hash
+      ) {
+        return;
+      }
+
+      transitionRequestedRef.current = true;
+      navigate(event.detail.to);
+    };
+
+    window.addEventListener("portfolio:navigate-with-transition", handleNavigation);
+    return () => {
+      window.removeEventListener("portfolio:navigate-with-transition", handleNavigation);
+    };
+  }, [location.hash, location.pathname, location.search, navigate]);
 
   return (
     <>
