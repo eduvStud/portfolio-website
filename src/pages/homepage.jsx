@@ -22,6 +22,7 @@ const HomePage = () => {
     const title = document.querySelector(".hero-title");
     const windImage = document.querySelector(".wind-backdrop img");
     const petalLayer = document.querySelector(".petal-layer");
+    const navigation = document.querySelector(".homepage-design nav");
     let animationFrame;
     let wind = 0;
     let lastScroll = window.scrollY;
@@ -37,6 +38,9 @@ const HomePage = () => {
     const animate = () => {
       const scrollY = window.scrollY;
       if (title) title.style.transform = `translateX(-${scrollY * 0.2}px)`;
+      if (navigation) {
+        navigation.classList.toggle("is-hidden", scrollY >= window.innerHeight * 0.8);
+      }
 
       const gust = Math.max(-1, Math.min(1, (scrollY - lastScroll) * 0.015));
       lastScroll = scrollY;
@@ -130,7 +134,9 @@ const HomePage = () => {
               Responsive interfaces for every viewport
             </div>
           </div>
-          <Link className="section-link" to="/about">Read my story</Link>
+          <Link className="section-link" to="/about" onClick={(event) => navigateWithTransition(event, "/about")}>
+            Read my story
+          </Link>
         </div>
         <div className="about-image">
           <img src="/media/AWS02.jpeg" alt="Vusani Earl Mulaudzi" />
@@ -146,6 +152,7 @@ const HomePage = () => {
             <Link
               className="project-card"
               to={`/projects/${project.slug}`}
+              onClick={(event) => navigateWithTransition(event, `/projects/${project.slug}`)}
               key={project.slug || index}
             >
               <div className="project-img-wrapper">
@@ -161,7 +168,7 @@ const HomePage = () => {
             </Link>
           ))}
         </div>
-        <Link className="section-link section-link-light" to="/projects">
+        <Link className="section-link section-link-light" to="/projects" onClick={(event) => navigateWithTransition(event, "/projects")}>
           View the full collection
         </Link>
       </section>
@@ -170,12 +177,19 @@ const HomePage = () => {
         <section className="blog" id="blog">
           <span className="section-label">Field Notes — Blog</span>
           {posts.length ? posts.map((post) => (
-            <Link className="blog-item" to={`/blog/${post.slug}`} key={post.slug}>
+            <Link
+              className="blog-item"
+              to={`/blog/${post.slug}`}
+              key={post.slug}
+              onClick={(event) => navigateWithTransition(event, `/blog/${post.slug}`)}
+            >
               <h3>{post.title}</h3>
               <span>{post.date}</span>
             </Link>
           )) : <p className="empty-copy">New field notes are coming soon.</p>}
-          <Link className="section-link" to="/blog">Open the journal</Link>
+          <Link className="section-link" to="/blog" onClick={(event) => navigateWithTransition(event, "/blog")}>
+            Open the journal
+          </Link>
         </section>
 
         <section className="partners" id="partners">
@@ -187,13 +201,14 @@ const HomePage = () => {
               <Link
                 className="partner-box"
                 to={`/partners#${slugify(partner.name)}`}
+                onClick={(event) => navigateWithTransition(event, `/partners#${slugify(partner.name)}`)}
                 key={partner.name}
               >
                 {partner.name}
               </Link>
             ))}
           </div>
-          <Link className="section-link section-link-light" to="/partners">
+          <Link className="section-link section-link-light" to="/partners" onClick={(event) => navigateWithTransition(event, "/partners")}>
             View collaborators
           </Link>
         </section>
