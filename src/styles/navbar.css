@@ -80,6 +80,9 @@
 	background: transparent;
 	border: 0;
 	color: #e5e2e1;
+	min-width: 44px;
+	min-height: 44px;
+	cursor: pointer;
 }
 
 .nav-light {
@@ -108,6 +111,21 @@
 	.shared-navbar__links,
 	.shared-navbar__resume {
 		display: none;
+	}
+
+	@media (max-width: 640px) {
+		.shared-navbar__inner {
+			padding-left: 20px;
+			padding-right: 20px;
+		}
+
+		.shared-navbar__brand {
+			font-size: 24px;
+		}
+
+		.shared-navbar__mobile-menu {
+			padding: 24px 20px;
+		}
 	}
 
 	.shared-navbar__mobile {

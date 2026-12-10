@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
-import { useContent } from "../content-store";
+import { resolveContentAssetUrl, useContent } from "../content-store";
 import "../styles/post.css";
 
 const PostPage = () => {
@@ -22,8 +22,15 @@ const PostPage = () => {
           <p>{post.category} / {post.date} / {post.readTime}</p>
           <h1>{post.title}</h1>
           <p className="post-excerpt">{post.excerpt}</p>
+          {post.image && (
+            <img
+              className="post-cover"
+              src={resolveContentAssetUrl(post.image)}
+              alt={`${post.title} cover`}
+            />
+          )}
           {post.credits && post.credits.length > 0 && <div className="post-credits-inline"><strong>Credits:</strong> {post.credits.map((c, i) => <span key={i} className="post-credit-name">{c?.name || ""}{i < post.credits.length - 1 ? ", " : ""}</span>)}</div>}
-          {post.body.split("\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          {(post.body || "").split("\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           {post.credits && post.credits.length > 0 && <div className="post-credits-end"><h3>Credits</h3><ul>{post.credits.map((c, i) => <li key={i}>{c?.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.name}</a> : <span>{c.name}</span>}</li>)}</ul></div>}
         </article>
       </main>

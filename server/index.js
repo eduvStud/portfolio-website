@@ -223,6 +223,17 @@ const initializeDatabase = async () => {
   for (const statement of schema.split(";").filter((s) => s.trim())) {
     await dbRun(statement.trim());
   }
+
+  const rows = await dbAll("SELECT content FROM site_content WHERE id = 1");
+  if (rows.length) {
+    const storedContent = parseStoredContent(rows[0].content);
+    const normalizedContent = normalizeContentMedia(storedContent);
+    if (JSON.stringify(normalizedContent) !== JSON.stringify(storedContent)) {
+      await dbRun("UPDATE site_content SET content = ?, updated_at = CURRENT_TIMESTAMP WHERE id = 1", [
+        JSON.stringify(normalizedContent),
+      ]);
+    }
+  }
 };
 
 /* ── auth middleware ── */
@@ -267,6 +278,86 @@ const sanitizeContentDeep = (obj) => {
   return obj;
 };
 
+const normalizeMediaKey = (value) =>
+  value
+    ?.toString()
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "") || "";
+
+const projectMediaByKey = {
+  "clothing-store": "/media/laearl.png",
+  "la-earl-etoffe": "/media/laearl.png",
+  "digital-design-studio": "/media/ibyte.png",
+  "digital-design-and-development-studio": "/media/ibyte.png",
+  "i-byte-cookies-studios": "/media/ibyte.png",
+  "student-preparation-platform": "/media/growlink.jpeg",
+  "growlink": "/media/growlink.jpeg",
+  "student-accommodation": "/media/fulostud.jpeg",
+  "student-accomodation": "/media/fulostud.jpeg",
+  "fulo-student-living": "/media/fulostud.jpeg",
+};
+
+const partnerMediaByKey = {
+  growlink: "/media/growlink.jpeg",
+  "fulo-student-living": "/media/fulostud.jpeg",
+};
+
+const postMediaByKey = {
+  "building-for-performance": "/media/blog/performance.svg",
+  "architecture-as-a-user-interface": "/media/blog/architecture.svg",
+  "design-systems-that-scale": "/media/blog/design-systems.svg",
+};
+
+const isMissingUploadReference = (value) => {
+  if (typeof value !== "string") return false;
+  const match = value.match(/^\/media\/uploads\/([^/]+)$/);
+  return Boolean(match && !fs.existsSync(join(uploadsDir, match[1])));
+};
+
+const normalizeContentMedia = (content) => {
+  if (!content || typeof content !== "object") return content;
+  const normalized = structuredClone(content);
+
+  if (normalized.home && (!normalized.home.heroMediaUrl || isMissingUploadReference(normalized.home.heroMediaUrl))) {
+    normalized.home.heroMediaUrl = "/media/screen.png";
+  }
+
+  if (Array.isArray(normalized.projects)) {
+    normalized.projects = normalized.projects.map((project) => {
+      const key = normalizeMediaKey(project.slug || project.title);
+      const fallback = projectMediaByKey[key];
+      if (fallback && (!project.image || isMissingUploadReference(project.image))) {
+        project.image = fallback;
+      }
+      return project;
+    });
+  }
+
+  if (Array.isArray(normalized.partners)) {
+    normalized.partners = normalized.partners.map((partner) => {
+      const fallback = partnerMediaByKey[normalizeMediaKey(partner.name)];
+      if (fallback && (!partner.image || isMissingUploadReference(partner.image))) {
+        partner.image = fallback;
+      }
+      return partner;
+    });
+  }
+
+  if (Array.isArray(normalized.posts)) {
+    normalized.posts = normalized.posts.map((post) => {
+      const fallback = postMediaByKey[normalizeMediaKey(post.slug)];
+      if (fallback && (!post.image || isMissingUploadReference(post.image))) {
+        post.image = fallback;
+      }
+      return post;
+    });
+  }
+
+  return normalized;
+};
+
 const bootstrapAdmin = async () => {
   if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) return;
   const users = await dbAll("SELECT id FROM admin_users WHERE email = ?", [
@@ -299,7 +390,7 @@ app.get("/api/content", rateLimiter(60), async (_req, res) => {
     const rows = await dbAll("SELECT content, updated_at FROM site_content WHERE id = 1");
     if (!rows.length) return res.status(404).json({ error: "Content has not been initialized." });
     return res.json({
-      content: parseStoredContent(rows[0].content),
+      content: normalizeContentMedia(parseStoredContent(rows[0].content)),
       updatedAt: rows[0].updated_at,
     });
   } catch {

@@ -283,6 +283,14 @@ body.light-mode-active .wip-card {
 	flex-direction: column;
 }
 
+.blog-empty-state {
+	margin: 0;
+	padding: 64px 0;
+	border-bottom: 1px solid var(--surface-border);
+	color: var(--text-muted);
+	font-family: "JetBrains Mono", monospace;
+}
+
 .blog-row {
 	position: relative;
 	display: block;
@@ -579,6 +587,47 @@ body.light-mode-active .wip-card {
 	.blog-nav-inner {
 		padding-left: 24px;
 		padding-right: 24px;
+	}
+
+	@media (max-width: 640px) {
+		.blog-main {
+			padding-top: 96px;
+		}
+
+		.blog-hero,
+		.blog-filter-wrap,
+		.blog-list-section {
+			padding-left: 20px;
+			padding-right: 20px;
+		}
+
+		.blog-hero {
+			margin-bottom: 64px;
+		}
+
+		.blog-hero h1 {
+			font-size: clamp(44px, 15vw, 72px);
+			margin-bottom: 32px;
+			overflow-wrap: anywhere;
+		}
+
+		.blog-row {
+			padding: 40px 0;
+		}
+
+		.blog-row-grid {
+			gap: 16px;
+		}
+
+		.blog-row h2 {
+			font-size: clamp(28px, 9vw, 44px);
+		}
+
+		.blog-row-grid > div:last-child {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 8px;
+		}
 	}
 
 	.blog-mobile-toggle {

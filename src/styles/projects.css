@@ -762,8 +762,52 @@ body {
 }
 
 @media (max-width: 640px) {
+	.projects-main {
+		padding-top: 96px;
+	}
+
+	.projects-container {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+
+	.hero-copy h1 {
+		font-size: clamp(44px, 15vw, 72px);
+		overflow-wrap: anywhere;
+	}
+
+	.project-image-wrap.tall,
+	.project-image-wrap.large,
+	.project-image-wrap.medium {
+		height: 320px;
+	}
+
+	.project-content h2,
+	.project-title-row h2,
+	.project-feature-copy h2 {
+		font-size: 28px;
+	}
+
+	.project-feature-contrast {
+		padding: 24px 20px;
+	}
+
+	.project-feature-index {
+		font-size: 72px;
+		padding: 24px;
+	}
+
+	.project-feature-image {
+		height: 280px;
+		border-width: 8px;
+	}
+
 	.stats-grid {
 		grid-template-columns: 1fr;
+	}
+
+	.stats-grid strong {
+		font-size: 44px;
 	}
 
 	.projects-cta {
@@ -774,5 +818,9 @@ body {
 	.projects-cta button {
 		width: 100%;
 		font-size: 24px;
+	}
+
+	.projects-cta h3 {
+		font-size: 36px;
 	}
 }

@@ -61,11 +61,10 @@ const AboutPage = () => {
           </div>
           <div className="about-panel spotlight-card">
             <div className="about-panel-inner">
-              <h2>Who Am I??</h2>
+              <h2>Who Am I?</h2>
               <p>
-                My name is Vusani Earl Mulaudzi sometimes known as Sir Earl on socials or V/Ani to my closest of friends.
-                I am a Software Engineering Student at Eduvos, as of 2026 i am studying my second year. I am an ordinary proud venda man forged by village principles
-                and refined by the city with a strong love for showing creativity and creating in such a way that i can leave an impact to those who study me through my work 
+                My name is Vusani Earl Mulaudzi, sometimes known as Sir Earl on social platforms or V/Ani by close friends.
+                I am a software engineering student at Eduvos and, as of 2026, I am in my second year. I am a proud Venda man shaped by village principles and refined by the city, with a strong love for creating work that leaves a lasting impact.
 
 
               </p>
@@ -78,9 +77,7 @@ const AboutPage = () => {
             <div className="about-panel-inner">
               <h3 className="text-primary">Foundation</h3>
               <p>
-                I have a decently strong academic foundation which starts from a short course i took shortly after matric and have built a solid
-                ground to work on with the bachelor in Science that i am currently studying along with the many skills ive gained on SQL databases, web development through javascript, css, html and react
-                along with a minimum of intermediate knowledge on programming languages such as C++, java and python.
+                My academic foundation began with a short course after matric and has grown through a Bachelor of Science in Software Engineering. I have developed practical skills in SQL databases, JavaScript, CSS, HTML, React, and web development, alongside intermediate knowledge of C++, Java, and Python.
               </p>
             </div>
           </div>
@@ -105,10 +102,8 @@ const AboutPage = () => {
             <div className="about-panel-inner">
               <h3 className="text-tertiary">My Story</h3>
               <p>
-                My love for development has always been evident with my interest in always trying to solve problems even at an early age i had a little book in which i would write down and sketch ideas on how to solve multiple problems 
-                such as polution with a robot that could suck in and purify air around all the smoke stacks that eskom would use to generate electricity. i love reading and one of my favourite books back then was a guinness world record book 
-                and i would spend hours on youtube and television watching national geography documentaries and just trying to learn and to solve instead of watching cartoons all the time like a normal boy but i always ask myself, do i really care about ordinary.
-                so combining my scientific mindset and curiosity with my love for technology led to me choosing  Software Engineering ,it was a no brainer really.
+                My interest in development started with a habit of solving problems. As a child, I sketched ideas for machines that could purify air around industrial smoke stacks. I loved reading and spent hours watching documentaries to understand how the world works.
+                Combining that scientific curiosity with my love for technology made software engineering a natural choice.
               </p>
             </div>
           </div>
@@ -119,8 +114,7 @@ const AboutPage = () => {
             <div className="about-panel-inner">
               <h3>Beyond the Terminal</h3>
               <p className="lead">
-                Besides getting ragebaited by silly syntex errors and IDE error code messages i do alot of things including gaming, reading.....watching more documentaries and procrastinating myself into trying to solve more problems. Who am i kidding i dont do alot outside of developing and planning on developing even if it means
-                i miss out on sleep sometimes but what can you say about loving something so deeply that it forms part of your daily life other than to embrace and improve on it everyday
+                Outside development, I enjoy gaming, reading, and watching documentaries. I often spend my free time exploring new problems and ideas, even when it means sacrificing sleep. When something becomes part of your daily life, the best response is to keep learning and improving at it.
               </p>
             </div>
           </div>
@@ -161,7 +155,7 @@ const AboutPage = () => {
                   <span className="material-symbols-outlined" aria-hidden="true">
                     design_services
                   </span>
-                  <span>Design Fidelity: trying to create something that pleases the eye and not AI slop.</span>
+                  <span>Design Fidelity: creating interfaces that are thoughtful, clear, and intentionally crafted.</span>
                 </li>
               </ul>
             </div>

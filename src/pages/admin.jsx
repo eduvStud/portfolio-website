@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import Footer from "../components/footer";
 import Navbar from "../components/navbar";
@@ -136,29 +136,46 @@ const AdminPage = () => {
   const [inquiries, setInquiries] = useState([]);
   const [message, setMessage] = useState("");
   const [editor, setEditor] = useState(null);
-  const loadInquiries = async () => {
-    const response = await fetch(`${API_URL}/inquiries`, { headers: { Authorization: `Bearer ${token}` } });
-    if (response.ok) setInquiries((await response.json()).inquiries);
-  };
+  const loadInquiries = useCallback(async () => {
+    try {
+      const response = await fetch(`${API_URL}/inquiries`, { headers: { Authorization: `Bearer ${token}` } });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Could not load inquiries.");
+      setInquiries(payload.inquiries || []);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not load inquiries.");
+    }
+  }, [token]);
   useEffect(() => {
     if (token) loadInquiries();
-  }, [token]);
-  const persist = async (nextContent) => { if (isReadonly) { setMessage("Read-only mode — changes cannot be saved."); return; }
-    const response = await fetch(`${API_URL}/content`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ content: nextContent }),
-    });
-    const payload = await response.json();
-    if (!response.ok) throw new Error(payload.error || "Could not save changes.");
-    setContent(payload.content);
-    setMessage("Changes saved.");
+  }, [token, loadInquiries]);
+  const persist = async (nextContent) => {
+    if (isReadonly) {
+      setMessage("Read-only mode — changes cannot be saved.");
+      return false;
+    }
+    try {
+      const response = await fetch(`${API_URL}/content`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ content: nextContent }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Could not save changes.");
+      setContent(payload.content);
+      setMessage("Changes saved.");
+      return true;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not save changes.");
+      return false;
+    }
   };
   const updateCollection = async (collection, item, index) => {
     const items = [...content[collection]];
     if (index === -1) items.push(item);
     else items[index] = item;
-    await persist({ ...content, [collection]: items });
+    const saved = await persist({ ...content, [collection]: items });
+    if (!saved) return;
     setEditor(null);
   };
   const removeItem = async (collection, index) => {

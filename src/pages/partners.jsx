@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
-import { resolveContentAssetUrl, useContent } from "../content-store";
+import { useContent } from "../content-store";
 import "../styles/partners.css";
 
 const slugify = (value) =>
@@ -16,7 +16,7 @@ const slugify = (value) =>
 const PartnersPage = () => {
   const location = useLocation();
   const { content } = useContent();
-  const [vortex, neon, stratus, orbit] = content.partners;
+  const [vortex, neon] = content.partners;
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.slice(1);
@@ -68,7 +68,7 @@ const PartnersPage = () => {
       });
       observer.disconnect();
     };
-  }, []);
+  }, [content.partners, location.hash]);
 
   return (
     <>
@@ -114,15 +114,15 @@ const PartnersPage = () => {
                   <p>
                     {vortex.description}
                   </p>
-                  <div className="partner-tag-list">
-                    <span>CFD Analysis</span>
-                    <span>Parametric Design</span>
-                  </div>
                 </div>
                 <div className="partner-link-right">
-                  <Link to="/contact">
-                    VIEW CASE STUDY <span className="material-symbols-outlined">north_east</span>
-                  </Link>
+                  {vortex.caseStudyUrl ? (
+                    <Link to={vortex.caseStudyUrl}>
+                      VIEW CASE STUDY <span className="material-symbols-outlined">north_east</span>
+                    </Link>
+                  ) : (
+                    <Link to="/contact">CONTACT ABOUT THIS PARTNER</Link>
+                  )}
                 </div>
               </div>
             </div>
@@ -142,79 +142,17 @@ const PartnersPage = () => {
                 {neon.description}
               </p>
               <div className="partner-bottom-link">
-                <Link to="/contact">Contact {neon.name}</Link>
+                {neon.caseStudyUrl ? (
+                  <Link to={neon.caseStudyUrl}>VIEW CASE STUDY</Link>
+                ) : neon.websiteUrl ? (
+                  <a href={neon.websiteUrl} target="_blank" rel="noreferrer">VISIT WEBSITE</a>
+                ) : (
+                  <Link to="/contact">CONTACT {neon.name}</Link>
+                )}
               </div>
             </div>
           </div>}
 
-          {stratus && <div id={slugify(stratus.name)} className="col-span-12 col-md-5 partner-spotlight-card group">
-            <div className="spotlight-gradient" />
-            <div className="partner-card-content">
-              <div className="partner-card-head compact">
-                <div>
-                  <span>PARTNER_03</span>
-                  <h2>{stratus.name}</h2>
-                </div>
-                <span className="material-symbols-outlined icon-lg">cloud_done</span>
-              </div>
-
-              <div className="partner-copy-block">
-                <div className="infra-score">
-                  <div>
-                    <span>INFRASTRUCTURE SCORE</span>
-                    <span className="primary">99.8%</span>
-                  </div>
-                  <div className="score-bar">
-                    <div className="score-fill" />
-                  </div>
-                </div>
-                <p>
-                  {stratus.description}
-                </p>
-              </div>
-              <Link className="lower-link" to="/contact">Contact {stratus.name}</Link>
-            </div>
-          </div>}
-
-          {orbit && <div id={slugify(orbit.name)} className="col-span-12 col-md-7 partner-spotlight-card group">
-            <div className="spotlight-gradient" />
-            <div className="partner-card-content">
-              <div className="partner-card-head compact">
-                <div>
-                  <span>PARTNER_04</span>
-                  <h2>{orbit.name}</h2>
-                </div>
-                <div className="live-collab">
-                  <div className="live-dot" />
-                  <span>LIVE COLLAB</span>
-                </div>
-              </div>
-
-              <div className="orbit-grid">
-                <div className="orbit-image-wrap">
-                  {orbit.image ? (
-                    <img src={resolveContentAssetUrl(orbit.image)} alt={`${orbit.name} visual`} />
-                  ) : (
-                    <div className="editable-partner-image-placeholder">
-                      <span>No image configured</span>
-                    </div>
-                  )}
-                  <div className="orbit-overlay">
-                    <span>Station Delta-9 Visualizer</span>
-                  </div>
-                </div>
-                <div className="orbit-copy">
-                  <p>
-                    {orbit.description}
-                  </p>
-                  <div className="orbit-btn-stack">
-                    <Link to="/contact">JOIN THE NETWORK</Link>
-                    <Link to="/contact">TECHNICAL SPECS</Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>}
         </div>
 
         <section className="partners-table-section">
@@ -224,8 +162,8 @@ const PartnersPage = () => {
               <thead>
                 <tr>
                   <th>PARTNER_ID</th>
-                  <th>CORE_STACK</th>
-                  <th>INTEGRATION_LVL</th>
+                  <th>FOCUS</th>
+                  <th>LINK</th>
                   <th>STATUS</th>
                 </tr>
               </thead>
@@ -234,7 +172,7 @@ const PartnersPage = () => {
                   <td>{String(index + 1).padStart(2, "0")} ({partner.name})</td>
                   <td>{partner.description}</td>
                   <td>{partner.websiteUrl || "Not configured"}</td>
-                  <td><span className="status-dot" /> ACTIVE</td>
+                  <td><span className="status-dot" /> COLLABORATING</td>
                 </tr>)}
               </tbody>
             </table>

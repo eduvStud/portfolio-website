@@ -61,12 +61,12 @@
 	text-decoration: none;
 	font-family: "JetBrains Mono", monospace;
 	font-size: 14px;
-	color: #ababab;
+	color: #555555;
 	transition: color 0.2s ease;
 }
 
 .shared-footer__grid a:hover {
-	color: #e5e2e1;
+	color: #131313;
 }
 
 .shared-footer__bottom {
@@ -116,15 +116,33 @@
 	/* Grid layout stays untouched — no column stacking */
 }
 
-/* ── Mobile: scale entire footer down to half its footprint ── */
 @media (max-width: 640px) {
 	.shared-footer {
-		margin-top: 48px; /* half of 96, so the top space shrinks too */
-		zoom: 0.5; /* scales everything (grid, fonts, padding) to 50% */
+		margin-top: 48px;
 	}
 
-	/* Keep original inner padding – zoom handles the reduction */
 	.shared-footer__inner {
-		padding: 64px;
+		padding: 48px 20px;
+	}
+
+	.shared-footer__grid {
+		grid-template-columns: 1fr;
+		gap: 40px;
+		margin-bottom: 48px;
+	}
+
+	.shared-footer__grid > div:first-child,
+	.shared-footer__grid > div:nth-child(2),
+	.shared-footer__grid > div:nth-child(3) {
+		grid-column: 1;
+	}
+
+	.shared-footer__grid h2 {
+		font-size: clamp(44px, 14vw, 72px);
+	}
+
+	.shared-footer__bottom {
+		flex-direction: column;
+		align-items: flex-start;
 	}
 }

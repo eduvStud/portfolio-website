@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "../styles/navbar.css";
 import { useContent } from "../content-store";
 
@@ -13,12 +13,34 @@ const Navbar = ({
   showResume = true,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
   const { content } = useContent();
   const resumeUrl = content.profile.resumeUrl;
   const hasLinks = Array.isArray(links) && links.length > 0;
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    closeMenu();
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") closeMenu();
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
 
   return (
     <nav id="main-nav" className="shared-navbar">
@@ -70,6 +92,8 @@ const Navbar = ({
             type="button"
             className="shared-navbar__mobile"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="shared-navbar-mobile-menu"
             onClick={toggleMenu}
           >
             <span className="material-symbols-outlined">
@@ -81,7 +105,7 @@ const Navbar = ({
 
       {/* Mobile menu overlay */}
       {hasLinks && menuOpen && (
-        <div className="shared-navbar__mobile-menu">
+        <div id="shared-navbar-mobile-menu" className="shared-navbar__mobile-menu">
           <div className="shared-navbar__mobile-links">
             {links.map((link) =>
               isInternalRoute(link.href) ? (

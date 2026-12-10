@@ -20,7 +20,7 @@ const AnimatedRoutes = () => {
   const location = useLocation();
   const overlayRef = useRef(null);
   const pendingLocationRef = useRef(location);
-  const displayedPathRef = useRef(location.pathname);
+  const displayedLocationRef = useRef(location);
   const runningRef = useRef(false);
   const mountedRef = useRef(true);
   const [displayedLocation, setDisplayedLocation] = useState(location);
@@ -32,18 +32,32 @@ const AnimatedRoutes = () => {
     };
   }, []);
 
-  // ✅ SCROLL TO TOP AFTER PAGE TRANSITION
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const scrollToLocation = () => {
+      if (displayedLocation.hash) {
+        const target = document.getElementById(displayedLocation.hash.slice(1));
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+
+    window.requestAnimationFrame(scrollToLocation);
   }, [displayedLocation]);
 
   const runTransition = useCallback(async () => {
     if (runningRef.current) return;
-    if (pendingLocationRef.current.pathname === displayedPathRef.current) return;
+    if (
+      pendingLocationRef.current.pathname === displayedLocationRef.current.pathname &&
+      pendingLocationRef.current.search === displayedLocationRef.current.search &&
+      pendingLocationRef.current.hash === displayedLocationRef.current.hash
+    ) return;
 
     if (!overlayRef.current?.play) {
       if (!mountedRef.current) return;
-      displayedPathRef.current = pendingLocationRef.current.pathname;
+      displayedLocationRef.current = pendingLocationRef.current;
       setDisplayedLocation(pendingLocationRef.current);
       return;
     }
@@ -51,12 +65,17 @@ const AnimatedRoutes = () => {
     runningRef.current = true;
     await overlayRef.current.play(async () => {
       if (!mountedRef.current) return;
-      displayedPathRef.current = pendingLocationRef.current.pathname;
+      displayedLocationRef.current = pendingLocationRef.current;
       setDisplayedLocation(pendingLocationRef.current);
     });
     runningRef.current = false;
 
-    if (mountedRef.current && pendingLocationRef.current.pathname !== displayedPathRef.current) {
+    if (
+      mountedRef.current &&
+      (pendingLocationRef.current.pathname !== displayedLocationRef.current.pathname ||
+        pendingLocationRef.current.search !== displayedLocationRef.current.search ||
+        pendingLocationRef.current.hash !== displayedLocationRef.current.hash)
+    ) {
       runTransition();
     }
   }, []);
@@ -68,7 +87,7 @@ const AnimatedRoutes = () => {
 
   return (
     <>
-      <Routes location={displayedLocation} key={displayedLocation.pathname}>
+      <Routes location={displayedLocation} key={`${displayedLocation.pathname}${displayedLocation.hash}`}>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
@@ -90,7 +109,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ContentProvider>
       <BrowserRouter>
-        <Analytics />
+        {import.meta.env.PROD &&
+          !["localhost", "127.0.0.1"].includes(window.location.hostname) && <Analytics />}
         <AnimatedRoutes />
       </BrowserRouter>
     </ContentProvider>

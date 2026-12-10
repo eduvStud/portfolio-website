@@ -74,14 +74,27 @@ const ContactPage = () => {
       return;
     }
     setIsSubmitting(true);
+    setErrors({});
     try {
       const response = await fetch(`${API_URL}/inquiries`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(formData) });
-      const payload = await response.json();
+      let payload = {};
+      try {
+        payload = await response.json();
+      } catch {
+        payload = {};
+      }
       if (!response.ok) throw new Error(payload.error || "Could not send your message.");
       setIsSubmitted(true);
       setFormData({ name: "", email: "", projectType: PROJECT_TYPES[0], message: "" });
     } catch (error) {
-      setErrors({ form: error.message });
+      setErrors({
+        form:
+          error instanceof TypeError
+            ? "The inquiry service is unavailable. Please try again later."
+            : error instanceof Error
+              ? error.message
+              : "Could not send your message.",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -140,7 +153,7 @@ const ContactPage = () => {
             >
               <div className="form-transition-wrap">
                 {isSubmitted ? (
-                  <div className="success-state" role="alert">
+                  <div className="success-state" role="status" aria-live="polite">
                     <span className="material-symbols-outlined success-icon">
                       task_alt
                     </span>
@@ -279,7 +292,7 @@ const ContactPage = () => {
                           <span className="btn-spinner" aria-hidden="true" />
                         )}
                       </button>
-                      {errors.form && <p className="field-error" role="alert">{errors.form}</p>}
+                      {errors.form && <p className="field-error" role="alert" aria-live="assertive">{errors.form}</p>}
                     </form>
                   </>
                 )}

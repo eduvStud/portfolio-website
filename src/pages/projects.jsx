@@ -24,6 +24,11 @@ const ProjectsPage = () => {
   const { content } = useContent();
   const [featured, ...rest] = content.projects;
   const [projectB, projectC, projectD, ...extraProjects] = rest;
+  const technologyCount = new Set(
+    content.projects.flatMap((project) =>
+      (project.tags || "").split(",").map((tag) => tag.trim()).filter(Boolean)
+    )
+  ).size;
 
   useEffect(() => {
     if (location.hash) {
@@ -111,11 +116,9 @@ const ProjectsPage = () => {
                 >
                   <div className="project-image-wrap tall">
                     {featured.image ? (
-                      <img src={resolveContentAssetUrl(featured.image)} alt={`${featured.title} visual`} />
+                      <img src={resolveContentAssetUrl(featured.image)} alt={`${featured.title} visual`} loading="eager" />
                     ) : (
-                      <div className="editable-project-image-placeholder">
-                        <span>No image configured</span>
-                      </div>
+                      <img src="/media/projects/default.svg" alt={`${featured.title} project`} />
                     )}
                     <div className="image-id-tag">ID: SF-001</div>
                   </div>
@@ -150,11 +153,9 @@ const ProjectsPage = () => {
                 >
                   <div className="project-image-wrap large">
                     {projectB.image ? (
-                      <img src={resolveContentAssetUrl(projectB.image)} alt={`${projectB.title} visual`} />
+                      <img src={resolveContentAssetUrl(projectB.image)} alt={`${projectB.title} visual`} loading="lazy" />
                     ) : (
-                      <div className="editable-project-image-placeholder">
-                        <span>No image configured</span>
-                      </div>
+                      <img src="/media/projects/default.svg" alt={`${projectB.title} project`} loading="lazy" />
                     )}
                   </div>
                   <div className="project-card-body">
@@ -181,11 +182,9 @@ const ProjectsPage = () => {
                 >
                   <div className="project-image-wrap medium">
                     {projectC.image ? (
-                      <img src={resolveContentAssetUrl(projectC.image)} alt={`${projectC.title} visual`} />
+                      <img src={resolveContentAssetUrl(projectC.image)} alt={`${projectC.title} visual`} loading="lazy" />
                     ) : (
-                      <div className="editable-project-image-placeholder">
-                        <span>No image configured</span>
-                      </div>
+                      <img src="/media/projects/default.svg" alt={`${projectC.title} project`} loading="lazy" />
                     )}
                   </div>
                   <div className="project-card-body">
@@ -221,11 +220,9 @@ const ProjectsPage = () => {
                   </div>
                   <div className="project-feature-image">
                     {projectD.image ? (
-                      <img src={resolveContentAssetUrl(projectD.image)} alt={`${projectD.title} visual`} />
+                      <img src={resolveContentAssetUrl(projectD.image)} alt={`${projectD.title} visual`} loading="lazy" />
                     ) : (
-                      <div className="editable-project-image-placeholder feature-placeholder">
-                        <span>No image configured</span>
-                      </div>
+                      <img src="/media/projects/default.svg" alt={`${projectD.title} project`} loading="lazy" />
                     )}
                     <div className="project-feature-hover" />
                   </div>
@@ -245,11 +242,9 @@ const ProjectsPage = () => {
                 >
                   <div className="project-image-wrap medium">
                     {project.image ? (
-                      <img src={resolveContentAssetUrl(project.image)} alt={`${project.title} visual`} />
+                      <img src={resolveContentAssetUrl(project.image)} alt={`${project.title} visual`} loading="lazy" />
                     ) : (
-                      <div className="editable-project-image-placeholder">
-                        <span>No image configured</span>
-                      </div>
+                      <img src="/media/projects/default.svg" alt={`${project.title} project`} loading="lazy" />
                     )}
                   </div>
                   <div className="project-card-body">
@@ -274,19 +269,19 @@ const ProjectsPage = () => {
           <div className="projects-container stats-grid">
             <div>
               <span>Deployment Count</span>
-              <strong>3+</strong>
+              <strong>{content.projects.length}</strong>
             </div>
             <div>
               <span>Frameworks Used</span>
-              <strong>5</strong>
+              <strong>{technologyCount}</strong>
             </div>
             <div>
-              <span>Total Commits</span>
-              <strong>250+</strong>
+              <span>Portfolio Category</span>
+              <strong>{new Set(content.projects.map((project) => project.category)).size}</strong>
             </div>
             <div>
-              <span>Project Velocity</span>
-              <strong>Average: 2 months</strong>
+              <span>Availability</span>
+              <strong>Q4 2026</strong>
             </div>
           </div>
         </section>

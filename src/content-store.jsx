@@ -60,10 +60,10 @@ export const defaultContent = {
     },
     {
       slug: "student-preparation-platform",
-      title: "student preparation platform",
+      title: "Student Preparation Platform",
       year: "2026",
       category: "Web-app",
-      image: "media/growlink.jpe",
+      image: "media/growlink.jpeg",
       summary: "A digital platform designed to help students find various opportunities such as jobs and funding.",
       tags: "React, Node.js, PostgreSQL",
       caseStudyUrl: "",
@@ -82,10 +82,59 @@ export const defaultContent = {
     },
   ],
   partners: [
-    { name: "Growlink", description: "Student opportunity platform bridging the gap between students and careers.", image: "", websiteUrl: "", caseStudyUrl: "" },
-    { name: "Fulo Student Living", description: "Student accommodation platform in Thohoyandou, Limpopo.", image: "", websiteUrl: "", caseStudyUrl: "" },
+    {
+      name: "Growlink",
+      description: "Student opportunity platform bridging the gap between students and careers.",
+      image: "media/growlink.jpeg",
+      websiteUrl: "",
+      caseStudyUrl: "/projects/student-preparation-platform",
+    },
+    {
+      name: "Fulo Student Living",
+      description: "Student accommodation platform in Thohoyandou, Limpopo.",
+      image: "media/fulostud.jpeg",
+      websiteUrl: "",
+      caseStudyUrl: "/projects/student-accommodation",
+    },
   ],
-  posts: [],
+  posts: [
+    {
+      slug: "building-for-performance",
+      title: "Building for Performance Without Sacrificing Polish",
+      category: "Performance",
+      date: "2026-02-12",
+      readTime: "6 min read",
+      image: "media/blog/performance.svg",
+      excerpt: "A practical approach to keeping interfaces fast, intentional, and maintainable.",
+      body: "Performance is not a final optimization pass. It is a sequence of decisions made from the first component boundary to the final deployment.\n\nI start by reducing unnecessary work: fewer render paths, smaller assets, predictable state, and clear loading states. Then I measure the real experience instead of relying on assumptions.\n\nThe goal is not to make every interaction feel engineered. It is to remove friction so the design can feel effortless.",
+      status: "published",
+      credits: [],
+    },
+    {
+      slug: "architecture-as-a-user-interface",
+      title: "Architecture as a User Interface",
+      category: "Architecture",
+      date: "2026-03-04",
+      readTime: "5 min read",
+      image: "media/blog/architecture.svg",
+      excerpt: "Why the structure behind an interface matters as much as its visible surface.",
+      body: "Good interface architecture makes the correct path obvious. It gives teams a shared vocabulary and gives users a stable mental model.\n\nI prefer small, explicit boundaries over clever abstractions. Components should describe intent, data should move in one direction, and failures should be visible rather than hidden.\n\nWhen structure is clear, visual polish becomes easier to maintain and product changes become safer to ship.",
+      status: "published",
+      credits: [],
+    },
+    {
+      slug: "design-systems-that-scale",
+      title: "Design Systems That Scale with the Product",
+      category: "Design Systems",
+      date: "2026-04-18",
+      readTime: "7 min read",
+      image: "media/blog/design-systems.svg",
+      excerpt: "A resilient system balances consistency, flexibility, and the needs of real teams.",
+      body: "A design system is a product for the people building the product. Its value comes from adoption, not from the size of its component catalogue.\n\nStrong systems document decisions, expose useful constraints, and leave room for genuine product variation. They also make accessibility and responsive behavior default instead of optional.\n\nThe most useful question is not whether a component exists. It is whether the system helps a team make a better decision quickly.",
+      status: "published",
+      credits: [],
+    },
+  ],
   inquiries: [],
 };
 
@@ -95,21 +144,65 @@ const cloneDefaultContent = () => JSON.parse(JSON.stringify(defaultContent));
 
 const mergeContentDefaults = (storedContent) => {
   const defaults = cloneDefaultContent();
+  const normalizeKey = (value) =>
+    value
+      ?.toString()
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "") || "";
+
+  const mergeCollection = (baseItems, overrideItems, key) => {
+    if (!Array.isArray(overrideItems)) return baseItems;
+    if (overrideItems.length === 0) return baseItems;
+
+    return overrideItems.map((item) => {
+      const itemKeys = [
+        normalizeKey(item?.[key]),
+        normalizeKey(item?.title),
+        normalizeKey(item?.name),
+      ].filter(Boolean);
+      const matchingDefault = baseItems.find((candidate) => {
+        const candidateKeys = [
+          normalizeKey(candidate?.[key]),
+          normalizeKey(candidate?.title),
+          normalizeKey(candidate?.name),
+        ].filter(Boolean);
+        return itemKeys.some((itemKey) => candidateKeys.includes(itemKey));
+      });
+
+      if (!matchingDefault) return item;
+      return {
+        ...merge(matchingDefault, item),
+        ...(key === "slug" ? { slug: matchingDefault.slug } : {}),
+      };
+    });
+  };
 
   const merge = (base, override) => {
     if (Array.isArray(base)) {
-      return Array.isArray(override) && override.length > 0 ? override : base;
+      if (!Array.isArray(override) || override.length === 0) return base;
+      if (base === defaults.projects) {
+        return mergeCollection(base, override, "slug");
+      }
+      if (base === defaults.partners) {
+        return mergeCollection(base, override, "name");
+      }
+      if (base === defaults.posts) {
+        return mergeCollection(base, override, "slug");
+      }
+      return override;
     }
     if (typeof base !== "object" || base === null) {
       return override === undefined || override === null ? base : override;
     }
 
-    return Object.keys(base).reduce((merged, key) => {
-      const overrideValue = override?.[key];
+    return Object.keys(base).reduce((merged, currentKey) => {
+      const overrideValue = override?.[currentKey];
       if (overrideValue === undefined || overrideValue === null || (typeof overrideValue === "string" && overrideValue.trim() === "")) {
-        merged[key] = base[key];
+        merged[currentKey] = base[currentKey];
       } else {
-        merged[key] = merge(base[key], overrideValue);
+        merged[currentKey] = merge(base[currentKey], overrideValue);
       }
       return merged;
     }, {});
@@ -122,8 +215,30 @@ export const ContentProvider = ({ children }) => {
   const [content, setContent] = useState(cloneDefaultContent);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Content is hardcoded — no database needed
-  useEffect(() => { setIsLoading(false); }, []);
+  useEffect(() => {
+    let active = true;
+
+    const loadContent = async () => {
+      try {
+        const response = await fetch(`${API_URL}/content`);
+        if (response.ok) {
+          const payload = await response.json();
+          if (active && payload?.content) {
+            setContent(mergeContentDefaults(payload.content));
+          }
+        }
+      } catch {
+        // The bundled defaults keep the public site usable when the API is offline.
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    };
+
+    loadContent();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const resetContent = () => setContent(cloneDefaultContent());
 

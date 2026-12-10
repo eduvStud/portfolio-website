@@ -329,13 +329,6 @@ body {
 
 .partner-link-right a {
   display: inline-flex;
-
-.partner-link-right a,
-.partner-bottom-link a,
-.lower-link,
-.orbit-btn-stack a {
-  text-decoration: none;
-}
   align-items: center;
   gap: 8px;
   color: var(--primary);
@@ -343,6 +336,13 @@ body {
   border-bottom: 1px solid var(--primary);
   font-family: "JetBrains Mono", monospace;
   transition: gap 0.3s ease;
+}
+
+.partner-link-right a,
+.partner-bottom-link a,
+.lower-link,
+.orbit-btn-stack a {
+  text-decoration: none;
 }
 
 .partner-link-right a:hover {
@@ -732,5 +732,45 @@ body {
 @media (max-width: 375px) {
   .bento-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .partners-main {
+    padding: 96px 20px 48px;
+  }
+
+  .partners-header {
+    margin-bottom: 48px;
+    padding-left: 16px;
+  }
+
+  .partners-header h1 {
+    font-size: clamp(36px, 12vw, 56px);
+    overflow-wrap: anywhere;
+  }
+
+  .partner-spotlight-card {
+    padding: 32px 20px;
+  }
+
+  .partner-card-head h2 {
+    font-size: 26px;
+  }
+
+  .partner-two-col {
+    gap: 24px;
+  }
+
+  .partner-link-right {
+    text-align: left;
+  }
+
+  .table-wrap {
+    padding-bottom: 8px;
+  }
+
+  .table-wrap table {
+    min-width: 720px;
   }
 }
