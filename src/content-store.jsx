@@ -50,10 +50,10 @@ export const defaultContent = {
     },
     {
       slug: "digital-design-studio",
-      title: "I Byte Cookies Studios",
+      title: "Oceans Media (OMG)",
       year: "2026",
       category: "Design Agency",
-      image: "media/ibyte.png",
+      image: "media/omg.svg",
       summary: "Web app designed to promote and host customers for all digital product needs.",
       tags: "Node.js, React, PostgreSQL",
       caseStudyUrl: "",

@@ -289,9 +289,10 @@ const normalizeMediaKey = (value) =>
 const projectMediaByKey = {
   "clothing-store": "/media/laearl.png",
   "la-earl-etoffe": "/media/laearl.png",
-  "digital-design-studio": "/media/ibyte.png",
-  "digital-design-and-development-studio": "/media/ibyte.png",
-  "i-byte-cookies-studios": "/media/ibyte.png",
+  "digital-design-studio": "/media/omg.svg",
+  "digital-design-and-development-studio": "/media/omg.svg",
+  "oceans-media": "/media/omg.svg",
+  "i-byte-cookies-studios": "/media/omg.svg",
   "student-accommodation": "/media/fulostud.jpeg",
   "student-accomodation": "/media/fulostud.jpeg",
   "fulo-student-living": "/media/fulostud.jpeg",
