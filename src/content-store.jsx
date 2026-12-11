@@ -59,17 +59,6 @@ export const defaultContent = {
       caseStudyUrl: "",
     },
     {
-      slug: "student-preparation-platform",
-      title: "Student Preparation Platform",
-      year: "2026",
-      category: "Web-app",
-      image: "media/growlink.jpeg",
-      summary: "A digital platform designed to help students find various opportunities such as jobs and funding.",
-      tags: "React, Node.js, PostgreSQL",
-      caseStudyUrl: "",
-      body: "I co-developed this application for a client in order to help bridge the gap between students and opportunities.\n\nMore details will be released closer to the release date.",
-    },
-    {
       slug: "student-accommodation",
       title: "Fulo Student Living",
       year: "2026",
@@ -82,13 +71,6 @@ export const defaultContent = {
     },
   ],
   partners: [
-    {
-      name: "Growlink",
-      description: "Student opportunity platform bridging the gap between students and careers.",
-      image: "media/growlink.jpeg",
-      websiteUrl: "",
-      caseStudyUrl: "/projects/student-preparation-platform",
-    },
     {
       name: "Fulo Student Living",
       description: "Student accommodation platform in Thohoyandou, Limpopo.",

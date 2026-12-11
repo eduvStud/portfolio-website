@@ -292,15 +292,12 @@ const projectMediaByKey = {
   "digital-design-studio": "/media/ibyte.png",
   "digital-design-and-development-studio": "/media/ibyte.png",
   "i-byte-cookies-studios": "/media/ibyte.png",
-  "student-preparation-platform": "/media/growlink.jpeg",
-  "growlink": "/media/growlink.jpeg",
   "student-accommodation": "/media/fulostud.jpeg",
   "student-accomodation": "/media/fulostud.jpeg",
   "fulo-student-living": "/media/fulostud.jpeg",
 };
 
 const partnerMediaByKey = {
-  growlink: "/media/growlink.jpeg",
   "fulo-student-living": "/media/fulostud.jpeg",
 };
 
