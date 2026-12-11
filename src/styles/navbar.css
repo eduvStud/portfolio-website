@@ -16,9 +16,9 @@
 	width: 100%;
 	z-index: 50;
 	height: 64px;
-	border-bottom: 1px solid transparent;
-	background: transparent;
-	backdrop-filter: none;
+	border-bottom: 1px solid rgba(245, 245, 240, 0.12);
+	background: rgba(16, 35, 58, 0.85);
+	backdrop-filter: blur(12px);
 	transition: all 0.3s ease;
 }
 
@@ -101,16 +101,15 @@
 	display: none;
 	background: transparent;
 	border: 0;
-	color: var(--gesso);
+	color: #000000;
 	min-width: 44px;
 	min-height: 44px;
 	cursor: pointer;
 }
 
 .nav-light {
-	background: transparent !important;
-	border-bottom-color: transparent !important;
-	backdrop-filter: none !important;
+	background: rgba(245, 245, 240, 0.88) !important;
+	border-bottom: 1px solid rgba(16, 35, 58, 0.1) !important;
 }
 
 .nav-light .shared-navbar__brand {
@@ -237,9 +236,9 @@
   box-shadow: 6px 6px 0 var(--flower-blue);
 }
 
-/* Burger / close icon should be light */
+/* Burger / close icon */
 .shared-navbar__mobile {
-  color: var(--gesso);
+  color: #000000;
 }
 
 /* ── Keep desktop styles untouched ── */
