@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import "../styles/navbar.css";
 import { useContent } from "../content-store";
@@ -109,8 +110,9 @@ const Navbar = ({
         )}
       </div>
 
-      {/* Mobile menu overlay */}
-      {hasLinks && menuOpen && (
+      {/* Mobile menu overlay — portaled to <body> so the navbar's backdrop-filter
+          doesn't become its positioning containing block and collapse it to 64px */}
+      {hasLinks && menuOpen && createPortal(
         <div id="shared-navbar-mobile-menu" className="shared-navbar__mobile-menu">
           <div className="shared-navbar__mobile-links">
             {links.map((link) =>
@@ -140,7 +142,8 @@ const Navbar = ({
               </a>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </nav>
   );
