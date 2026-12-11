@@ -1,9 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap");
+
+:root {
+	--gesso: #f5f5f0;
+	--cadmium-red: #d93025;
+	--ochre: #5c7fcb;
+	--prussian-blue: #1a2a40;
+	--burnt-umber: #10233a;
+	--flower-blue: #5c7fcb;
+	--transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
 
 .shared-footer {
 	width: 100%;
-	background: #ffffff;
-	border-top: 1px solid #262626;
+	background: var(--burnt-umber);
+	color: var(--gesso);
+	border-top: 4px solid var(--cadmium-red);
 	margin-top: 96px;
 }
 
@@ -31,20 +42,23 @@
 
 .shared-footer__grid h2 {
 	margin: 0;
-	font-family: "Space Grotesk", sans-serif;
+	font-family: Inter, sans-serif;
 	font-size: clamp(56px, 8vw, 120px);
+	font-weight: 900;
 	line-height: 110%;
-	letter-spacing: -0.04em;
-	color: #000000;
-	opacity: 0.1;
+	letter-spacing: -0.06em;
+	color: var(--ochre);
+	opacity: 0.28;
 	user-select: none;
 }
 
 .shared-footer__grid h5 {
 	margin: 0 0 24px;
-	font-family: "JetBrains Mono", monospace;
+	font-family: Inter, sans-serif;
 	font-size: 12px;
-	color: #ffb4a4;
+	font-weight: 800;
+	color: var(--ochre);
+	letter-spacing: 0.2em;
 	text-transform: uppercase;
 }
 
@@ -59,14 +73,15 @@
 
 .shared-footer__grid a {
 	text-decoration: none;
-	font-family: "JetBrains Mono", monospace;
-	font-size: 14px;
-	color: #555555;
+	font-family: Newsreader, serif;
+	font-style: italic;
+	font-size: 16px;
+	color: rgba(245, 245, 240, 0.72);
 	transition: color 0.2s ease;
 }
 
 .shared-footer__grid a:hover {
-	color: #131313;
+	color: var(--ochre);
 }
 
 .shared-footer__bottom {
@@ -75,15 +90,16 @@
 	align-items: center;
 	gap: 24px;
 	padding-top: 24px;
-	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	border-top: 1px solid rgba(245, 245, 240, 0.18);
 }
 
 .shared-footer__bottom p,
 .shared-footer__status span {
 	margin: 0;
-	font-family: "JetBrains Mono", monospace;
+	font-family: Inter, sans-serif;
 	font-size: 12px;
-	color: #666666;
+	font-weight: 700;
+	color: rgba(245, 245, 240, 0.6);
 	text-transform: uppercase;
 }
 
@@ -97,7 +113,7 @@
 	width: 8px;
 	height: 8px;
 	border-radius: 50%;
-	background: #22c55e;
+	background: var(--ochre);
 	animation: footer-pulse 1.2s infinite;
 }
 

@@ -31,7 +31,7 @@ const HomePage = () => {
       const x = (event.clientX - window.innerWidth / 2) / 50;
       const y = (event.clientY - window.innerHeight / 2) / 50;
       document.querySelectorAll(".project-img-wrapper").forEach((wrapper) => {
-        wrapper.style.boxShadow = `${20 + x}px ${20 + y}px 0 var(--ochre)`;
+        wrapper.style.boxShadow = `${20 + x}px ${20 + y}px 0 var(--flower-blue)`;
       });
     };
 

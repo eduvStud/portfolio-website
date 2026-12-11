@@ -1,4 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap");
+
+:root {
+	--gesso: #f5f5f0;
+	--cadmium-red: #d93025;
+	--ochre: #5c7fcb;
+	--prussian-blue: #1a2a40;
+	--burnt-umber: #10233a;
+	--flower-blue: #5c7fcb;
+	--transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
 
 .shared-navbar {
 	position: fixed;
@@ -6,8 +16,8 @@
 	width: 100%;
 	z-index: 50;
 	height: 64px;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-	background: rgba(19, 19, 19, 0.8);
+	border-bottom: 1px solid rgba(245, 245, 240, 0.12);
+	background: rgba(16, 35, 58, 0.85);
 	backdrop-filter: blur(12px);
 	transition: all 0.3s ease;
 }
@@ -24,12 +34,18 @@
 }
 
 .shared-navbar__brand {
-	font-family: "Space Grotesk", sans-serif;
-	font-size: 28px;
-	font-weight: 700;
-	letter-spacing: -0.04em;
-	color: #e5e2e1;
+	font-family: Inter, sans-serif;
+	font-size: 24px;
+	font-weight: 900;
+	letter-spacing: -0.05em;
+	text-transform: uppercase;
+	color: var(--gesso);
 	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.shared-navbar__brand:hover {
+	color: var(--ochre);
 }
 
 .shared-navbar__links {
@@ -40,66 +56,72 @@
 
 .shared-navbar__links a {
 	text-decoration: none;
-	color: #e4beb6;
-	font-family: "JetBrains Mono", monospace;
-	font-size: 14px;
+	color: rgba(245, 245, 240, 0.75);
+	font-family: Inter, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
 	line-height: 140%;
 	text-transform: uppercase;
-	letter-spacing: 0.12em;
+	letter-spacing: 0.14em;
 	transition: color 0.2s ease;
 }
 
 .shared-navbar__links a:hover {
-	color: #e5e2e1;
+	color: var(--gesso);
 }
 
 .shared-navbar__links a.is-active {
-	color: #ffb4a4;
-	border-bottom: 1px solid #ffb4a4;
+	color: var(--ochre);
+	border-bottom: 2px solid var(--cadmium-red);
 	padding-bottom: 4px;
 }
 
 .shared-navbar__resume {
 	border: 0;
-	background: #ff5733;
-	color: #3d0600;
-	padding: 8px 24px;
-	font-family: "JetBrains Mono", monospace;
-	font-size: 14px;
+	background: var(--cadmium-red);
+	color: var(--gesso);
+	padding: 10px 24px;
+	font-family: Inter, sans-serif;
+	font-size: 12px;
+	font-weight: 800;
 	line-height: 140%;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
 	cursor: pointer;
-	transition: opacity 0.2s ease;
+	box-shadow: 4px 4px 0 var(--ochre);
+	transition: var(--transition);
 }
 
 .shared-navbar__resume:hover {
-	opacity: 0.8;
+	transform: translate(-2px, -2px);
+	box-shadow: 6px 6px 0 var(--flower-blue);
 }
 
 .shared-navbar__mobile {
 	display: none;
 	background: transparent;
 	border: 0;
-	color: #e5e2e1;
+	color: var(--gesso);
 	min-width: 44px;
 	min-height: 44px;
 	cursor: pointer;
 }
 
 .nav-light {
-	background: rgba(255, 255, 255, 0.8) !important;
-	border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+	background: rgba(245, 245, 240, 0.88) !important;
+	border-bottom: 1px solid rgba(16, 35, 58, 0.1) !important;
 }
 
 .nav-light .shared-navbar__brand {
-	color: #131313;
+	color: var(--burnt-umber);
 }
 
 .nav-light .shared-navbar__links a:not(.is-active) {
-	color: #454747;
+	color: rgba(16, 35, 58, 0.65);
 }
 
 .nav-light .shared-navbar__links a:hover {
-	color: #131313;
+	color: var(--cadmium-red);
 }
 
 @media (max-width: 1024px) {
@@ -120,7 +142,7 @@
 		}
 
 		.shared-navbar__brand {
-			font-size: 24px;
+			font-size: 20px;
 		}
 
 		.shared-navbar__mobile-menu {
@@ -141,7 +163,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: #000000; /* solid black, no transparency */
+  background: var(--burnt-umber); /* deep navy */
   padding: 32px 24px;
   display: flex;
   flex-direction: column;
@@ -174,33 +196,35 @@
 
 .shared-navbar__mobile-links a,
 .shared-navbar__mobile-resume {
-  font-family: "JetBrains Mono", monospace;
+  font-family: Inter, sans-serif;
   font-size: 18px;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #ffffff; /* white text by default */
+  color: var(--gesso);
   text-decoration: none;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 2px solid rgba(245, 245, 240, 0.12);
   transition: color 0.2s ease;
 }
 
-/* Orange on hover, active (tap), and current page */
+/* Ochre on hover, active (tap), and current page */
 .shared-navbar__mobile-links a:hover,
 .shared-navbar__mobile-links a.is-active,
 .shared-navbar__mobile-links a:active {
-  color: #ffb4a4;
+  color: var(--ochre);
 }
 
 .shared-navbar__mobile-links a.is-active {
-  border-bottom-color: #ffb4a4;
+  border-bottom-color: var(--cadmium-red);
 }
 
 .shared-navbar__mobile-resume {
-  background: #ff5733;
-  color: #3d0600; /* keep original dark text for contrast */
+  background: var(--cadmium-red);
+  color: var(--gesso);
   border: 0;
   padding: 10px 24px;
+  box-shadow: 4px 4px 0 var(--ochre);
   cursor: pointer;
   margin-top: 8px;
   align-self: flex-start;
@@ -208,12 +232,13 @@
 }
 
 .shared-navbar__mobile-resume:hover {
-  opacity: 0.8;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--flower-blue);
 }
 
-/* Burger / close icon should be white */
+/* Burger / close icon should be light */
 .shared-navbar__mobile {
-  color: #ffffff;
+  color: var(--gesso);
 }
 
 /* ── Keep desktop styles untouched ── */

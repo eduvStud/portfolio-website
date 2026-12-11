@@ -5,8 +5,8 @@
   --cadmium-red: #d93025;
   --ochre: #f2a93b;
   --prussian-blue: #1a2a40;
-  --burnt-umber: #3c2a21;
-  --olive: #5d6d3e;
+  --burnt-umber: #10233a;
+  --olive: #2e4d7d;
   --flower-blue: #5c7fcb;
   --transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -116,7 +116,7 @@
 }
 
 .homepage-design .hero-title {
-  color: var(--ochre);
+  color: #f2a93b;
   font-size: 14vw;
   font-weight: 900;
   line-height: 0.85;
@@ -186,7 +186,7 @@
   left: 24vw;
   width: 17px;
   height: 11px;
-  background: var(--ochre);
+  background: #f2a93b;
   animation-delay: -4s;
   animation-duration: 14s;
 }
@@ -222,7 +222,7 @@
   left: 52vw;
   width: 14px;
   height: 9px;
-  background: var(--ochre);
+  background: #f2a93b;
   animation-delay: -5s;
   animation-duration: 10s;
 }
@@ -286,7 +286,7 @@
   margin-top: 4rem;
   overflow: hidden;
   border-radius: 50% 20% 40% 10%;
-  background: var(--ochre);
+  background: var(--prussian-blue);
 }
 
 .homepage-design .about-image img {
@@ -304,7 +304,7 @@
 
 .homepage-design .project-section-label {
   color: var(--gesso);
-  border-color: var(--ochre);
+  border-color: var(--flower-blue);
 }
 
 .homepage-design .project-grid {
@@ -334,7 +334,7 @@
   position: relative;
   border: 8px solid var(--gesso);
   background: var(--burnt-umber);
-  box-shadow: 14px 14px 0 var(--ochre);
+  box-shadow: 14px 14px 0 var(--flower-blue);
   transition: var(--transition);
 }
 
@@ -371,7 +371,7 @@
   right: -0.75rem;
 }
 
-.homepage-design .project-info-2 { background: var(--ochre); }
+.homepage-design .project-info-2 { background: var(--flower-blue); }
 .homepage-design .project-info-4 { background: var(--olive); }
 
 .homepage-design .project-title {
@@ -405,7 +405,7 @@
   align-items: baseline;
   gap: 24px;
   padding: 2rem 0;
-  border-bottom: 4px solid var(--ochre);
+  border-bottom: 4px solid var(--prussian-blue);
   color: var(--burnt-umber);
   text-decoration: none;
   transition: var(--transition);
@@ -519,7 +519,7 @@
 }
 
 .homepage-design .contact-trigger:hover {
-  color: var(--ochre);
+  color: var(--cadmium-red);
   transform: skewX(-10deg);
 }
 
@@ -532,7 +532,7 @@
 
 .homepage-design .oversized-wordmark {
   margin-bottom: -4vw;
-  color: #4a3529;
+  color: #0b1a2c;
   font-size: clamp(140px, 28vw, 420px);
   font-weight: 900;
   letter-spacing: -0.08em;
@@ -599,7 +599,7 @@
   }
   .homepage-design .project-img-wrapper {
     border-width: 8px;
-    box-shadow: 12px 12px 0 var(--ochre);
+    box-shadow: 12px 12px 0 var(--flower-blue);
   }
   .homepage-design .project-info,
   .homepage-design .project-info-2,

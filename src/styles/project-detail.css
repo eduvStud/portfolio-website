@@ -1,10 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap");
+
+:root {
+  --gesso: #f5f5f0;
+  --cadmium-red: #d93025;
+  --ochre: #5c7fcb;
+  --prussian-blue: #1a2a40;
+  --burnt-umber: #10233a;
+  --flower-blue: #5c7fcb;
+  --transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
 
 .project-detail {
   min-height: 100vh;
-  background: #131313;
-  color: #e5e2e1;
-  font-family: "Space Grotesk", sans-serif;
+  background: var(--gesso);
+  color: var(--burnt-umber);
+  font-family: Inter, sans-serif;
 }
 
 .project-empty {
@@ -18,14 +28,22 @@
 
 .project-empty h1 {
   font-size: 32px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
   margin: 0;
 }
 
 .project-empty a {
-  color: #ff5733;
+  color: var(--cadmium-red);
   text-decoration: none;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 14px;
+  font-family: Inter, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+  border-bottom: 2px solid var(--cadmium-red);
+  padding-bottom: 2px;
 }
 
 .project-article {
@@ -39,19 +57,20 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #ababab;
+  color: rgba(16, 35, 58, 0.55);
   text-decoration: none;
-  font-family: "JetBrains Mono", monospace;
+  font-family: Inter, sans-serif;
+  font-weight: 700;
   font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   transition: color 0.2s ease;
   margin-bottom: 48px;
 }
 
 .project-back:hover,
 .project-back-bottom:hover {
-  color: #ffb4a4;
+  color: var(--cadmium-red);
 }
 
 .project-back .material-symbols-outlined,
@@ -71,28 +90,34 @@
 
 .project-meta-label {
   display: block;
-  font-family: "JetBrains Mono", monospace;
+  font-family: Inter, sans-serif;
   font-size: 12px;
-  color: #ff5733;
+  font-weight: 800;
+  color: var(--cadmium-red);
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.18em;
   margin-bottom: 16px;
+  padding-left: 1rem;
+  border-left: 4px solid var(--cadmium-red);
 }
 
 .project-header h1 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: Inter, sans-serif;
   font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.05;
-  font-weight: 700;
+  line-height: 1.02;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
+  color: var(--burnt-umber);
   margin: 0 0 24px;
 }
 
 .project-credits-inline {
   margin: 0 0 20px;
-  color: #d1cfcf;
-  font-size: 14px;
+  font-family: Newsreader, serif;
+  font-style: italic;
+  font-size: 16px;
+  color: rgba(16, 35, 58, 0.72);
 }
 
 .project-credits-inline .project-credit-name {
@@ -106,13 +131,16 @@
 }
 
 .project-tag {
-  font-family: "JetBrains Mono", monospace;
+  font-family: Inter, sans-serif;
   font-size: 11px;
-  color: #e4beb6;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--prussian-blue);
+  background: transparent;
+  border: 2px solid var(--prussian-blue);
   padding: 4px 12px;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 /* ── hero image ── */
@@ -120,10 +148,12 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  border: 8px solid var(--gesso);
+  outline: 2px solid var(--burnt-umber);
+  box-shadow: 14px 14px 0 var(--ochre);
   margin-bottom: 56px;
-  background: #1a1a1a;
+  background: var(--prussian-blue);
 }
 
 .project-hero-image img {
@@ -136,28 +166,31 @@
 .project-summary {
   margin-bottom: 48px;
   padding-bottom: 48px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 4px solid var(--ochre);
 }
 
 .project-summary h2 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: Inter, sans-serif;
   font-size: 24px;
-  font-weight: 600;
-  color: #ffb4a4;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--prussian-blue);
   margin: 0 0 16px;
 }
 
 .project-summary p {
-  font-size: 18px;
+  font-family: Newsreader, serif;
+  font-size: 19px;
   line-height: 1.7;
-  color: #c6c6c7;
+  color: rgba(16, 35, 58, 0.82);
   margin: 0;
 }
 
 .project-description p {
   font-size: 16px;
   line-height: 1.8;
-  color: #ababab;
+  color: rgba(16, 35, 58, 0.72);
   margin: 0 0 20px;
 }
 
@@ -172,7 +205,7 @@
   gap: 16px;
   margin-top: 56px;
   padding-top: 48px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(16, 35, 58, 0.16);
 }
 
 .project-github-link,
@@ -181,25 +214,26 @@
   align-items: center;
   gap: 10px;
   padding: 14px 24px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: Inter, sans-serif;
   font-size: 13px;
+  font-weight: 800;
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
+  letter-spacing: 0.1em;
+  border: 2px solid var(--burnt-umber);
+  border-radius: 0;
   transition: all 0.25s ease;
 }
 
 .project-github-link {
-  background: rgba(255, 255, 255, 0.03);
-  color: #e5e2e1;
+  background: transparent;
+  color: var(--burnt-umber);
 }
 
 .project-github-link:hover {
-  background: rgba(255, 87, 51, 0.1);
-  border-color: #ff5733;
-  color: #ffb4a4;
+  background: var(--burnt-umber);
+  border-color: var(--burnt-umber);
+  color: var(--gesso);
 }
 
 .project-release-badge {
@@ -207,10 +241,10 @@
   align-items: center;
   gap: 12px;
   padding: 14px 24px;
-  border: 1px solid rgba(255, 180, 164, 0.28);
-  border-radius: 4px;
-  background: rgba(255, 87, 51, 0.08);
-  color: #ffb4a4;
+  border: 2px solid var(--cadmium-red);
+  border-radius: 0;
+  background: rgba(217, 48, 37, 0.07);
+  color: var(--cadmium-red);
 }
 
 .project-release-badge .material-symbols-outlined {
@@ -223,28 +257,33 @@
 }
 
 .project-release-label {
-  font-family: "JetBrains Mono", monospace;
+  font-family: Inter, sans-serif;
   font-size: 10px;
-  letter-spacing: 0.12em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #ababab;
+  color: rgba(16, 35, 58, 0.55);
 }
 
 .project-release-badge strong {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: Inter, sans-serif;
   font-size: 16px;
-  font-weight: 600;
-  color: #ffb4a4;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--cadmium-red);
 }
 
 .project-casestudy-link {
-  background: rgba(96, 213, 245, 0.05);
-  color: #b0ecff;
+  background: transparent;
+  color: var(--prussian-blue);
+  border-color: var(--flower-blue);
 }
 
 .project-casestudy-link:hover {
-  background: rgba(96, 213, 245, 0.12);
-  border-color: #60d5f5;
+  background: var(--flower-blue);
+  border-color: var(--flower-blue);
+  color: var(--gesso);
 }
 
 .project-github-link .material-symbols-outlined,
@@ -256,17 +295,19 @@
 .project-credits {
   margin-top: 56px;
   padding: 40px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 4px;
+  background: var(--prussian-blue);
+  border: 2px solid var(--burnt-umber);
+  box-shadow: 10px 10px 0 var(--cadmium-red);
+  border-radius: 0;
 }
 
 .project-credits h3 {
-  font-family: "JetBrains Mono", monospace;
+  font-family: Inter, sans-serif;
   font-size: 12px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: #ff5733;
+  letter-spacing: 0.18em;
+  color: var(--ochre);
   margin: 0 0 20px;
 }
 
@@ -280,23 +321,24 @@
 }
 
 .project-credits li {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: Inter, sans-serif;
   font-size: 15px;
 }
 
 .project-credits a {
-  color: #ffb4a4;
+  color: var(--gesso);
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 180, 164, 0.3);
-  transition: border-color 0.2s ease;
+  border-bottom: 2px solid var(--ochre);
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .project-credits a:hover {
-  border-color: #ffb4a4;
+  border-color: var(--gesso);
+  color: var(--ochre);
 }
 
 .project-credits span {
-  color: #e4beb6;
+  color: rgba(245, 245, 240, 0.7);
 }
 
 @media (max-width: 768px) {

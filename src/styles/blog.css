@@ -1,57 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap");
 
 :root {
-	--inverse-on-surface: #313030;
-	--on-primary-container: #580c00;
-	--inverse-primary: #b72301;
-	--outline-variant: #5b403a;
-	--surface-container-low: #1c1b1b;
-	--on-tertiary-fixed: #001f27;
-	--surface-container-highest: #353534;
-	--on-secondary-container: #b4b5b5;
-	--on-secondary: #2f3131;
-	--tertiary-fixed-dim: #60d5f5;
-	--on-tertiary-fixed-variant: #004e5e;
-	--surface-card: #1a1a1a;
-	--primary-fixed-dim: #ffb4a4;
-	--secondary-fixed-dim: #c6c6c7;
-	--surface-dim: #131313;
-	--surface-border: #262626;
-	--primary: #ffb4a4;
-	--on-primary: #630e00;
-	--surface-container-lowest: #0e0e0e;
-	--on-background: #e5e2e1;
-	--on-error-container: #ffdad6;
-	--surface-variant: #353534;
-	--surface-container-high: #2a2a2a;
-	--surface: #131313;
-	--background: #131313;
-	--tertiary: #60d5f5;
-	--surface-bright: #3a3939;
-	--primary-fixed: #ffdad3;
-	--on-secondary-fixed-variant: #454747;
-	--on-secondary-fixed: #1a1c1c;
-	--tertiary-fixed: #b0ecff;
-	--inverse-surface: #e5e2e1;
-	--text-dim: #666666;
-	--surface-tint: #ffb4a4;
-	--on-tertiary-container: #002f3a;
-	--secondary: #c6c6c7;
-	--on-tertiary: #003641;
-	--surface-container: #201f1f;
-	--on-primary-fixed: #3d0600;
-	--error-container: #93000a;
-	--tertiary-container: #009fbd;
-	--outline: #ab8982;
-	--on-primary-fixed-variant: #8c1800;
-	--secondary-fixed: #e2e2e2;
-	--on-surface-variant: #e4beb6;
-	--secondary-container: #454747;
-	--on-error: #690005;
-	--error: #ffb4ab;
-	--text-muted: #ababab;
-	--primary-container: #ff5733;
-	--on-surface: #e5e2e1;
+	--gesso: #f5f5f0;
+	--cadmium-red: #d93025;
+	--ochre: #5c7fcb;
+	--prussian-blue: #1a2a40;
+	--burnt-umber: #10233a;
+	--olive: #2e4d7d;
+	--flower-blue: #5c7fcb;
+	--transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * {
@@ -62,22 +19,22 @@ html,
 body {
 	margin: 0;
 	padding: 0;
-	background-color: var(--background);
-	color: var(--on-background);
-	transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+	background-color: var(--gesso);
+	color: var(--burnt-umber);
 	font-family: Inter, sans-serif;
 }
 
+/* light/dark theme toggles from rows resolve to the same gesso page */
 body.light-mode-active {
-	background-color: #f5f5f5 !important;
-	color: #131313 !important;
+	background-color: var(--gesso) !important;
+	color: var(--burnt-umber) !important;
 }
 
 body.light-mode-active .text-on-surface,
 body.light-mode-active .blog-row h2,
 body.light-mode-active .wip-card h4,
 body.light-mode-active .blog-footer h2 {
-	color: #131313 !important;
+	color: var(--burnt-umber) !important;
 }
 
 body.light-mode-active .border-surface-border,
@@ -87,7 +44,7 @@ body.light-mode-active .blog-filter-row,
 body.light-mode-active .blog-top-nav,
 body.light-mode-active .blog-footer,
 body.light-mode-active .marquee {
-	border-color: #d1d1d1 !important;
+	border-color: var(--burnt-umber) !important;
 }
 
 body.light-mode-active .text-muted,
@@ -96,22 +53,17 @@ body.light-mode-active .blog-row-grid > div:last-child,
 body.light-mode-active .wip-card p,
 body.light-mode-active .blog-footer-bottom,
 body.light-mode-active .blog-footer ul a {
-	color: #666666 !important;
+	color: var(--olive) !important;
 }
 
 body.light-mode-active .bg-surface-card,
 body.light-mode-active .wip-card {
-	background-color: #ffffff !important;
+	background-color: var(--gesso) !important;
 }
 
 ::selection {
-	background: var(--primary-container);
-	color: #ffffff;
-}
-
-.material-symbols-outlined {
-	font-family: "Material Symbols Outlined", sans-serif;
-	font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+	background: var(--cadmium-red);
+	color: var(--gesso);
 }
 
 .blog-top-nav {
@@ -119,9 +71,9 @@ body.light-mode-active .wip-card {
 	top: 0;
 	width: 100%;
 	z-index: 50;
-	background: rgba(19, 19, 19, 0.8);
+	background: rgba(26, 42, 64, 0.85);
 	backdrop-filter: blur(20px);
-	border-bottom: 1px solid var(--surface-border);
+	border-bottom: 2px solid var(--prussian-blue);
 }
 
 .blog-nav-inner {
@@ -136,12 +88,13 @@ body.light-mode-active .wip-card {
 
 .blog-brand {
 	text-decoration: none;
-	font-family: "Space Grotesk", sans-serif;
+	font-family: Inter, sans-serif;
 	font-size: 40px;
 	line-height: 110%;
-	font-weight: 700;
-	letter-spacing: -0.02em;
-	color: var(--on-background);
+	font-weight: 900;
+	letter-spacing: -0.04em;
+	text-transform: uppercase;
+	color: var(--gesso);
 }
 
 .blog-nav-links {
@@ -152,28 +105,32 @@ body.light-mode-active .wip-card {
 
 .blog-nav-links a {
 	text-decoration: none;
-	font-family: "JetBrains Mono", monospace;
-	font-size: 14px;
-	color: var(--on-surface-variant);
+	font-family: Inter, sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--gesso);
 	transition: color 0.2s ease;
 }
 
 .blog-nav-links a:hover {
-	color: var(--on-surface);
+	color: var(--ochre);
 }
 
 .blog-nav-links a.active {
-	color: var(--primary);
-	border-bottom: 1px solid var(--primary);
+	color: var(--ochre);
+	border-bottom: 2px solid var(--cadmium-red);
 	padding-bottom: 4px;
 }
 
 .blog-nav-links button {
-	background: var(--primary-container);
-	color: #ffffff;
-	border: 0;
+	background: var(--cadmium-red);
+	color: var(--gesso);
+	border: 2px solid var(--gesso);
 	padding: 8px 24px;
-	font-family: "JetBrains Mono", monospace;
+	font-family: Inter, sans-serif;
+	font-weight: 700;
 	font-size: 14px;
 	cursor: pointer;
 }
@@ -182,7 +139,7 @@ body.light-mode-active .wip-card {
 	display: none;
 	border: 0;
 	background: transparent;
-	color: var(--on-surface);
+	color: var(--gesso);
 }
 
 .blog-main {
@@ -223,25 +180,36 @@ body.light-mode-active .wip-card {
 	justify-content: flex-end;
 }
 
+/* gallery section label with cadmium-red left border */
 .blog-hero p:first-child {
-	font-family: "JetBrains Mono", monospace;
-	color: var(--primary-container);
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-size: 0.8rem;
+	color: var(--cadmium-red);
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
 	margin: 0 0 16px;
+	padding-left: 1rem;
+	border-left: 4px solid var(--cadmium-red);
 }
 
 .blog-hero h1 {
 	margin: 0 0 48px;
-	font-family: "Space Grotesk", sans-serif;
+	font-family: Inter, sans-serif;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: -0.05em;
+	color: var(--prussian-blue);
 	font-size: clamp(64px, 10vw, 120px);
-	line-height: 100%;
+	line-height: 90%;
 }
 
 .blog-hero p:last-child {
 	margin: 0;
-	font-size: 18px;
-	color: var(--text-muted);
+	font-family: Newsreader, serif;
+	font-style: italic;
+	font-size: 20px;
+	color: var(--olive);
 	line-height: 160%;
 	max-width: 420px;
 }
@@ -255,27 +223,31 @@ body.light-mode-active .wip-card {
 	display: flex;
 	gap: 16px;
 	min-width: max-content;
-	border-bottom: 1px solid var(--surface-border);
+	border-bottom: 2px solid var(--burnt-umber);
 	padding-bottom: 16px;
 }
 
 .blog-filter-row button {
 	border: 0;
 	background: transparent;
-	font-family: "JetBrains Mono", monospace;
-	font-size: 14px;
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
 	padding: 0 8px;
-	color: var(--text-muted);
+	color: var(--olive);
 	cursor: pointer;
+	transition: color 0.2s ease;
 }
 
 .blog-filter-row button:hover {
-	color: var(--on-surface);
+	color: var(--cadmium-red);
 }
 
 .blog-filter-row button.active {
-	color: var(--primary-container);
-	border-bottom: 2px solid var(--primary-container);
+	color: var(--cadmium-red);
+	border-bottom: 3px solid var(--cadmium-red);
 }
 
 .blog-list {
@@ -286,20 +258,32 @@ body.light-mode-active .wip-card {
 .blog-empty-state {
 	margin: 0;
 	padding: 64px 0;
-	border-bottom: 1px solid var(--surface-border);
-	color: var(--text-muted);
-	font-family: "JetBrains Mono", monospace;
+	border-bottom: 4px solid var(--ochre);
+	color: var(--olive);
+	font-family: Newsreader, serif;
+	font-style: italic;
+	font-size: 1.2rem;
 }
 
+/* blog rows: thick ochre bottom borders (blue on alternates), hover shift */
 .blog-row {
 	position: relative;
 	display: block;
-	color: inherit;
+	color: var(--burnt-umber);
 	text-decoration: none;
 	padding: 64px 0;
-	border-bottom: 1px solid var(--surface-border);
+	border-bottom: 4px solid var(--ochre);
 	cursor: pointer;
-	transition: all 0.7s ease;
+	transition: var(--transition);
+}
+
+.blog-row:nth-child(even) {
+	border-bottom-color: var(--flower-blue);
+}
+
+.blog-row:hover {
+	padding-left: 2rem;
+	background: #ffffff;
 }
 
 .blog-row:hover .spotlight {
@@ -314,7 +298,7 @@ body.light-mode-active .wip-card {
 	pointer-events: none;
 	opacity: 0;
 	transition: opacity 0.3s;
-	background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(255, 87, 51, 0.1), transparent 80%);
+	background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(217, 48, 37, 0.08), transparent 80%);
 }
 
 .blog-row-grid {
@@ -327,9 +311,10 @@ body.light-mode-active .wip-card {
 
 .blog-row-grid > div:first-child {
 	grid-column: span 1;
-	font-family: "JetBrains Mono", monospace;
-	color: var(--primary-container);
-	opacity: 0.5;
+	font-family: Inter, sans-serif;
+	font-weight: 900;
+	color: var(--cadmium-red);
+	opacity: 0.6;
 }
 
 .blog-row-grid > div:nth-child(2) {
@@ -342,8 +327,12 @@ body.light-mode-active .wip-card {
 	justify-content: flex-end;
 	align-items: center;
 	gap: 48px;
-	font-family: "JetBrains Mono", monospace;
-	color: var(--text-muted);
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--olive);
 }
 
 .blog-row-grid > div:last-child > div:first-child {
@@ -353,9 +342,23 @@ body.light-mode-active .wip-card {
 	font-size: 12px;
 }
 
+/* dates in refined italic serif */
+.blog-row-grid > div:last-child > div:last-child {
+	font-family: Newsreader, serif;
+	font-style: italic;
+	font-weight: 400;
+	text-transform: none;
+	letter-spacing: 0;
+	font-size: 1rem;
+}
+
 .blog-row h2 {
 	margin: 0;
-	font-family: "Space Grotesk", sans-serif;
+	font-family: Inter, sans-serif;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: -0.03em;
+	color: var(--prussian-blue);
 	font-size: clamp(32px, 5vw, 64px);
 	transition: transform 0.5s ease;
 }
@@ -373,20 +376,28 @@ body.light-mode-active .wip-card {
 	justify-content: space-between;
 	align-items: baseline;
 	margin-bottom: 48px;
-	border-bottom: 1px solid var(--surface-border);
+	border-bottom: 4px solid var(--flower-blue);
 	padding-bottom: 16px;
 }
 
 .wip-head h3 {
 	margin: 0;
-	font-family: "Space Grotesk", sans-serif;
+	font-family: Inter, sans-serif;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: -0.04em;
+	color: var(--prussian-blue);
 	font-size: clamp(40px, 6vw, 64px);
 }
 
 .wip-head p {
 	margin: 0;
-	font-family: "JetBrains Mono", monospace;
-	color: var(--text-muted);
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.15em;
+	color: var(--olive);
 }
 
 .wip-grid {
@@ -396,22 +407,26 @@ body.light-mode-active .wip-card {
 }
 
 .double-bezel {
-	box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-	border: 1px solid #262626;
+	box-shadow: none;
+	border: 2px solid var(--prussian-blue);
 }
 
 .wip-card {
-	background: var(--surface-card);
+	background: var(--gesso);
 	padding: 32px;
 	aspect-ratio: 1 / 1;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	transition: border-color 0.2s ease;
+	border: 2px solid var(--prussian-blue);
+	box-shadow: 10px 10px 0 var(--ochre);
+	transition: box-shadow var(--transition), transform var(--transition);
 }
 
 .wip-card:hover {
-	border-color: var(--primary-container);
+	border-color: var(--cadmium-red);
+	box-shadow: 16px 16px 0 var(--cadmium-red);
+	transform: translate(-4px, -4px);
 }
 
 .wip-card > div:first-child {
@@ -421,32 +436,44 @@ body.light-mode-active .wip-card {
 }
 
 .wip-card > div:first-child span:first-child {
-	color: var(--primary-container);
+	color: var(--cadmium-red);
+	font-weight: 900;
 }
 
 .wip-card > div:first-child span:last-child {
-	font-family: "JetBrains Mono", monospace;
-	color: var(--text-muted);
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	color: var(--olive);
 	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
 }
 
 .wip-card h4 {
 	margin: 0 0 8px;
-	font-family: "Space Grotesk", sans-serif;
+	font-family: Inter, sans-serif;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: -0.02em;
+	color: var(--prussian-blue);
 	font-size: 32px;
 }
 
 .wip-card p {
 	margin: 0;
-	color: var(--text-muted);
+	font-family: Newsreader, serif;
+	font-style: italic;
+	font-size: 1.05rem;
+	color: var(--olive);
 	line-height: 160%;
 }
 
 .blog-footer {
 	width: 100%;
 	margin-top: 192px;
-	background: var(--surface-container-lowest);
-	border-top: 1px solid var(--surface-border);
+	background: var(--prussian-blue);
+	border-top: 2px solid var(--burnt-umber);
+	color: var(--gesso);
 }
 
 .blog-footer-shell {
@@ -476,31 +503,43 @@ body.light-mode-active .wip-card {
 
 .blog-footer h2 {
 	margin: 0 0 48px;
-	font-family: "Space Grotesk", sans-serif;
+	font-family: Inter, sans-serif;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: -0.04em;
+	color: var(--ochre);
 	font-size: clamp(40px, 6vw, 64px);
 	line-height: 110%;
 }
 
 .blog-footer-grid > div:first-child a {
 	display: inline-block;
-	background: var(--primary-container);
-	color: var(--on-primary-fixed);
+	background: var(--cadmium-red);
+	color: var(--gesso);
 	text-decoration: none;
 	padding: 24px 48px;
-	font-family: "Space Grotesk", sans-serif;
+	font-family: Inter, sans-serif;
 	font-size: 40px;
-	font-weight: 700;
-	transition: transform 0.5s ease;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: -0.03em;
+	border: 2px solid var(--gesso);
+	box-shadow: 12px 12px 0 var(--ochre);
+	transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
 
 .blog-footer-grid > div:first-child a:hover {
-	transform: scale(1.05);
+	transform: translate(-6px, -6px);
+	box-shadow: 18px 18px 0 var(--ochre);
 }
 
 .blog-footer-grid > div:nth-child(2) p,
 .blog-footer-grid > div:nth-child(3) p {
-	font-family: "JetBrains Mono", monospace;
-	color: var(--primary-container);
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-size: 0.75rem;
+	letter-spacing: 0.2em;
+	color: var(--ochre);
 	margin: 0 0 24px;
 	text-transform: uppercase;
 }
@@ -516,23 +555,26 @@ body.light-mode-active .wip-card {
 
 .blog-footer ul a {
 	text-decoration: none;
-	color: var(--text-muted);
-	font-family: "Space Grotesk", sans-serif;
+	color: var(--gesso);
+	font-family: Inter, sans-serif;
 	font-size: 32px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: -0.02em;
 	transition: color 0.2s ease;
 }
 
 .blog-footer ul a:hover,
 .blog-footer ul a.active {
-	color: var(--on-surface);
+	color: var(--ochre);
 }
 
 .marquee {
 	white-space: nowrap;
 	overflow: hidden;
 	display: flex;
-	border-top: 1px solid var(--surface-border);
-	border-bottom: 1px solid var(--surface-border);
+	border-top: 2px solid var(--prussian-blue);
+	border-bottom: 2px solid var(--prussian-blue);
 	padding: 32px 0;
 	margin-bottom: 48px;
 }
@@ -540,12 +582,13 @@ body.light-mode-active .wip-card {
 .marquee-content {
 	display: flex;
 	animation: marquee 20s linear infinite;
-	font-family: "Space Grotesk", sans-serif;
+	font-family: Inter, sans-serif;
 	font-size: clamp(56px, 8vw, 120px);
+	font-weight: 900;
 	text-transform: uppercase;
-	letter-spacing: -0.04em;
-	color: var(--on-surface);
-	opacity: 0.1;
+	letter-spacing: -0.05em;
+	color: var(--prussian-blue);
+	opacity: 0.12;
 	padding-right: 48px;
 }
 
@@ -568,9 +611,12 @@ body.light-mode-active .wip-card {
 .blog-footer-bottom p,
 .blog-footer-bottom span {
 	margin: 0;
-	font-family: "JetBrains Mono", monospace;
-	font-size: 14px;
-	color: var(--text-muted);
+	font-family: Inter, sans-serif;
+	font-weight: 700;
+	font-size: 13px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--gesso);
 }
 
 .blog-footer-bottom div {

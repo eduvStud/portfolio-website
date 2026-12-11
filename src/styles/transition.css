@@ -11,17 +11,33 @@
   visibility: visible;
 }
 
-.route-transition__panels {
+.route-transition__panel {
   position: absolute;
   inset: 0;
-  display: flex;
+  height: 100%;
+  background: #10233a;
+  will-change: transform;
 }
 
-.route-transition__panel {
-  flex: 1;
-  height: 100%;
-  transform: translateY(-120%);
-  will-change: transform;
+/* red leading edge that sweeps in just ahead of the panel */
+.route-transition__panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--accent, #d93025);
+}
+
+.route-transition__panel::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: #5c7fcb;
 }
 
 .route-transition__message {
@@ -30,14 +46,21 @@
   left: 50%;
   transform: translate(-50%, -50%);
   margin: 0;
-  padding: 0 1rem;
-  color: #ffffff;
+  padding: 0 1.5rem;
+  max-width: min(90vw, 720px);
+  color: #f5f5f0;
   text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-family: "JetBrains Mono", monospace;
-  font-size: clamp(0.82rem, 2.2vw, 1.15rem);
-  line-height: 1.45;
+  font-family: Newsreader, Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
   opacity: 0;
-  will-change: opacity;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-transition {
+    display: none;
+  }
 }
